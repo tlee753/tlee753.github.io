@@ -42,7 +42,7 @@
   {%- set projects = [p for p in projects_section.pages if p.extra?.listed != false] %}
   <section class="card card-translucent p-4">
     {{ <section_title title="Projects" href={projects_section.permalink} /> }}
-    <div class="row row-cols-1 sm:row-cols-2 lg:row-cols-4 g-3">
+    <div class="row row-cols-2 lg:row-cols-4 g-2 sm:g-3 home-grid">
       {% for page in projects[:4] %}<div class="col">{{ <project_card page={page} /> }}</div>{% endfor %}
     </div>
   </section>
@@ -56,7 +56,7 @@
   {%- set blog = get_section(path="blog/_index.md") %}
   <section class="card card-translucent p-4">
     {{ <section_title title="Blog" href={blog.permalink} /> }}
-    <div class="row row-cols-1 sm:row-cols-2 lg:row-cols-4 g-3">
+    <div class="row row-cols-2 lg:row-cols-4 g-2 sm:g-3 home-grid">
       {% for page in blog.pages[:4] %}<div class="col">{{ <blog_card page={page} /> }}</div>{% endfor %}
     </div>
   </section>
