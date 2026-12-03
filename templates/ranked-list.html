@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{#- A ranked list read from a YAML file in the page's folder ([extra] list = "list.yaml").
+    Each entry: title, desc, and optionally image (file in the folder), video (embed URL),
+    plus whichever field [extra] subtitle names (e.g. year, author). Rank = position. -#}
+{% block content %}
+{%- set items = load_data(path="content/" ~ page.colocated_path ~ page.extra.list) -%}
+{%- set subtitle = page.extra?.subtitle or "" -%}
+<div class="container py-5">
+  <header class="mb-4">
+    <h1 class="fs-4xl fw-bold">{{ page.title }}</h1>
+  </header>
+
+  <ol class="list-unstyled row row-cols-1 lg:row-cols-2 g-3">
+    {% for item in items %}
+    <li class="col">
+      <div class="card h-100 overflow-hidden{% if item?.image %} flex-row{% endif %}">
+        {%- if item?.image %}
+        {%- set src = [a for a in page.assets if a is ending_with(pat="/" ~ item.image)] | first %}
+        {%- set img = resize_image(path=src, width=240, height=360, op="fill", format="webp", quality=75) %}
+        <img class="object-fit-cover flex-shrink-0 list-poster" src="{{ img.url }}" width="120" height="180" alt="" loading="lazy" decoding="async">
+        {%- elif item?.video %}
+        <iframe class="d-block w-100 h-auto ratio-16x9 border-0" src="{{ item.video }}" title="{{ item.title }}" loading="lazy" allowfullscreen></iframe>
+        {%- endif %}
+        <div class="card-body">
+          <div class="d-flex align-items-baseline gap-2">
+            <span class="badge theme-primary">{{ loop.index }}</span>
+            <h2 class="fs-lg fw-semibold mb-0">{{ item.title }}</h2>
+          </div>
+          {%- if subtitle and item?[subtitle] %}
+          <div class="fs-sm fg-3 mt-1">{{ item[subtitle] }}</div>
+          {%- endif %}
+          {%- if item?.desc %}<p class="fs-sm fg-2 mt-2 mb-0">{{ item.desc }}</p>{% endif %}
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+
+  {%- if page.content %}<p class="fs-sm fg-3 text-center mt-4">{{ page.content | striptags | trim }}</p>{% endif %}
+</div>
+{% endblock content %}

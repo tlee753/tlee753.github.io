@@ -1,0 +1,53 @@
+{%- if page -%}
+  {%- set title = page.title ~ " · " ~ config.title -%}
+  {%- set description = (page.description or page.summary or config.description) | striptags -%}
+{%- elif section and section.path != "/" -%}
+  {%- set title = section.title ~ " · " ~ config.title -%}
+  {%- set description = section.description or config.description -%}
+{%- elif term -%}
+  {%- set title = term.name ~ " · " ~ config.title -%}
+  {%- set description = config.description -%}
+{%- else -%}
+  {%- set title = config.title -%}
+  {%- set description = config.description -%}
+{%- endif -%}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description | truncate(length=160) }}">
+  <meta name="author" content="{{ config.author }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description | truncate(length=160) }}">
+  <link rel="canonical" href="{{ current_url or config.base_url }}">
+  {%- if page and page.extra?.hidden %}
+  <meta name="robots" content="noindex">{# hidden pages: reachable by URL, kept out of search #}
+  {%- endif %}
+
+  {# Blocking on purpose: sets data-bs-theme before first paint so there's no flash. #}
+  <script src="{{ get_url(path='js/theme.js', cachebust=true) }}"></script>
+
+  <link rel="preload" href="/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) }}">
+
+  <link rel="icon" href="/manifest/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/manifest/favicon-96x96.webp" sizes="96x96">
+  <link rel="apple-touch-icon" href="/manifest/apple-touch-icon.webp">
+  <link rel="manifest" href="/manifest/site.webmanifest">
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') }}">
+
+  {# Charts: [extra] charts = true loads Apache ECharts + the site helper (static/js/charts.js). #}
+  {% if page and page.extra?.charts %}
+  <script src="/js/echarts.min.js"></script>
+  <script src="{{ get_url(path='js/charts.js', cachebust=true) }}"></script>
+  {% endif %}
+
+  {# Other per-page libraries, e.g. [extra] scripts = ["/js/some-library.js"] #}
+  {% if page and page.extra?.scripts %}{% for src in page.extra.scripts %}
+  <script src="{{ src }}"></script>
+  {% endfor %}{% endif %}
+
+  {# Bootstrap 6 ships as an ES module; site.js imports it. #}
+  <script type="module" src="{{ get_url(path='js/site.js', cachebust=true) }}"></script>
+</head>

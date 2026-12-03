@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{#- Quote cards grouped under headings, from [[extra.groups]] in the page's front matter. -#}
+{% block content %}
+<div class="container py-5">
+  <header class="mb-4">
+    <h1 class="fs-4xl fw-bold">{{ page.title }}</h1>
+  </header>
+
+  {% for group in page.extra.groups %}
+  <section class="mt-5">
+    <h2 class="fs-2xl fw-semibold mb-3">{{ group.name }}</h2>
+    <div class="row row-cols-1 md:row-cols-2 lg:row-cols-3 g-3">
+      {% for q in group.quotes %}
+      <div class="col">
+        <figure class="card quote-card h-100 p-4 mb-0">
+          <blockquote class="fs-lg mb-0">{{ q.text }}</blockquote>
+          {%- if q?.by %}
+          <figcaption class="fs-sm fg-3 mt-auto pt-3">— {{ q.by }}</figcaption>
+          {%- endif %}
+        </figure>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock content %}

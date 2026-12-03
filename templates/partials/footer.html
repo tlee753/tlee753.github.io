@@ -1,0 +1,19 @@
+<footer class="border-top py-4 mt-5">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <span class="fs-sm fg-body">© {{ now() | date(format="%Y") }} {{ config.author }}</span>
+
+    <ul class="nav">
+      {% for item in config.extra.menu %}
+      <li class="nav-item"><a class="nav-link fs-sm" href="{{ item.link }}">{{ item.name }}</a></li>
+      {% endfor %}
+    </ul>
+
+    <div class="d-flex gap-2">
+      {% for s in config.extra.social %}
+      <a class="btn-icon glass border" href="{{ s.link }}" aria-label="{{ s.name }}">
+        <svg class="bi" aria-hidden="true"><use href="#{{ s.icon }}"></use></svg>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</footer>

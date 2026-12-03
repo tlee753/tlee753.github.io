@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set about = page -%}
+<div class="container py-5">
+
+  <header class="mb-4">
+    <h1 class="fs-4xl fw-bold">{{ about.title }}</h1>
+  </header>
+
+  <section>
+    <div class="row row-cols-2 md:row-cols-3 lg:row-cols-4 g-3">
+      {% for item in about.extra.interests %}
+      {%- set src = [a for a in about.assets if a is ending_with(pat="/" ~ item.image ~ ".webp")] | first %}
+      {%- set img = resize_image(path=src, width=600, height=400, op="fill", format="webp", quality=75) %}
+      {%- set link = item?.link or "" %}
+      {%- set href = get_url(path=link) if link is starting_with(pat="@/") else link %}
+      {%- set tag = "a" if href else "div" %}
+      <div class="col">
+        <{{ tag }} class="card photo-card border-0 overflow-hidden h-100"{% if href %} href="{{ href }}"{% endif %}>
+          <img class="card-img object-fit-cover h-100" src="{{ img.url }}" width="600" height="400" alt="" loading="lazy" decoding="async">
+          <div class="card-img-overlay d-flex align-items-end p-2">
+            <div class="card card-translucent border-0 w-100 px-3 py-2 fs-sm fw-semibold">{{ item.name }}</div>
+          </div>
+        </{{ tag }}>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock content %}

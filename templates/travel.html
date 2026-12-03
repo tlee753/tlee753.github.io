@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+  <header class="mb-4">
+    <h1 class="fs-4xl fw-bold">{{ section.title }}</h1>
+    {{ <term_chips kind="countries" all_url={section.permalink} /> }}
+  </header>
+
+  {%- set years = [p.year for p in section.pages] | unique | sort | reverse %}
+  {% for year in years %}
+  {%- set pages = [p for p in section.pages if p.year == year] %}
+  <section class="mt-5">
+    <h2 class="fs-xl fg-2 mb-3">{{ year }}</h2>
+    <div class="row row-cols-1 sm:row-cols-2 lg:row-cols-3 xl:row-cols-4 g-3">
+      {% for page in pages %}<div class="col">{{ <travel_card page={page} /> }}</div>{% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock content %}

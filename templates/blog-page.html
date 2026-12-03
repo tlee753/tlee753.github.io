@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+{#- Same hero as travel and project pages: the post's cover.webp behind a frosted title card. -#}
+<header class="hero">
+  {{ <cover assets={page.assets} width={2000} height={800} class="hero-img" eager={true} /> }}
+  <div class="container">
+    <div class="card card-translucent d-inline-block px-4 py-3">
+      <a class="fs-sm" href="{{ get_url(path='@/blog/_index.md') }}">Blog</a>
+      {%- if page.taxonomies.categories %}
+      <span class="fg-3">/</span>
+      <a class="fs-sm" href="{{ get_taxonomy_url(kind='categories', term=page.taxonomies.categories[0]) }}">{{ page.taxonomies.categories[0] }}</a>
+      {%- endif %}
+      <h1 class="fs-4xl fw-bold mb-0">{{ page.title }}</h1>
+      <div class="fg-2">{{ page.date | date(format="%B %-d, %Y") }}</div>
+    </div>
+  </div>
+</header>
+
+<article class="container py-5">
+  <div class="post-content">{{ page.content | safe }}</div>
+
+  {{ <pager lower={page.lower} higher={page.higher} /> }}
+</article>
+{% endblock content %}

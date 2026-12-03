@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{#- A standalone photo gallery. Order + titles come from [[extra.photos]] in the page's front matter. -#}
+{% block content %}
+<div class="container py-5">
+  <header class="mb-4">
+    <h1 class="fs-4xl fw-bold">{{ page.title }}</h1>
+  </header>
+
+  {%- if page.content %}<div class="post-content mb-4">{{ page.content | safe }}</div>{% endif %}
+
+  <div class="row row-cols-1 sm:row-cols-2 lg:row-cols-4 g-4">
+    {% for photo in page.extra.photos %}
+    {%- set src = [a for a in page.assets if a is ending_with(pat="/" ~ photo.file)] | first %}
+    {%- set thumb = resize_image(path=src, width=640, height=360, op="fill", format="webp", quality=75) %}
+    {%- set full = get_url(path=src) %}
+    <figure class="col mb-0">
+      <a class="d-block gallery-item rounded-7 overflow-hidden" href="{{ full }}"
+         data-bs-toggle="dialog" data-bs-target="#lightbox" data-lightbox>
+        <img class="d-block w-100 h-auto ratio-16x9 object-fit-cover" src="{{ thumb.url }}" width="640" height="360"
+             alt="{{ photo.title }}" loading="lazy" decoding="async">
+      </a>
+      <figcaption class="d-flex justify-content-between align-items-center mt-2">
+        <span class="fw-semibold">{{ photo.title }}</span>
+        <a class="fs-sm" href="{{ full }}" download>Download</a>
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</div>
+
+{% include "partials/lightbox.html" %}
+{% endblock content %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set progress = page.extra?.progress or 100 -%}
+<header class="hero">
+  {{ <cover assets={page.assets} width={2000} height={800} class="hero-img" eager={true} prefer={page.extra?.banner or "background.webp"} /> }}
+  <div class="container">
+    <div class="card card-translucent d-inline-block px-4 py-3" style="min-width: min(20rem, 100%)">
+      <a class="fs-sm" href="{{ get_url(path='@/projects/_index.md') }}">Projects</a>
+      <h1 class="fs-4xl fw-bold mb-1">{{ page.title }}</h1>
+      {%- if progress < 100 %}
+      {{ <progress_bar value={progress} /> }}
+      {%- else %}
+      <div class="fg-2 fs-sm">Complete</div>
+      {%- endif %}
+    </div>
+  </div>
+</header>
+
+<div class="container py-5">
+  <article class="post-content" data-lightbox-images>{{ page.content | safe }}</article>
+
+  {#- Optional [[extra.builds]]: a photo grid + specs card per item (e.g. Performance Computers). -#}
+  {%- if page.extra?.builds %}
+  <nav class="d-flex flex-wrap justify-content-center gap-2 mt-4" aria-label="Builds">
+    {% for b in page.extra.builds %}<a class="btn-outline theme-primary btn-sm" href="#{{ b.id }}">{{ b.name }}</a>{% endfor %}
+  </nav>
+
+  {% for b in page.extra.builds %}
+  <section class="build mt-5" id="{{ b.id }}">
+    <h2 class="fs-3xl fw-bold mb-3">{{ b.name }}</h2>
+    <div class="row g-4">
+      <div class="lg:col-8">
+        <div class="row row-cols-2 md:row-cols-4 g-3">
+          {% for f in b.photos %}
+          {%- set src = [a for a in page.assets if a is ending_with(pat="/" ~ f)] | first %}
+          {%- set thumb = resize_image(path=src, width=600, height=450, op="fill", format="webp", quality=75) %}
+          <div class="col">
+            <a class="d-block gallery-item rounded-7 overflow-hidden" href="{{ get_url(path=src) }}"
+               data-bs-toggle="dialog" data-bs-target="#lightbox" data-lightbox>
+              <img class="d-block w-100 h-auto ratio-4x3 object-fit-cover" src="{{ thumb.url }}" width="600" height="450"
+                   alt="{{ b.name }} photo {{ loop.index }}" loading="lazy" decoding="async">
+            </a>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="lg:col-4">
+        <div class="card p-4 h-100">
+          <dl class="build-specs mb-0">
+            {% for s in b.specs %}<dt>{{ s[0] }}</dt><dd>{{ s[1] }}</dd>{% endfor %}
+          </dl>
+          {%- if b.link %}
+          <a class="btn-outline theme-primary btn-sm align-self-start mt-3" href="{{ b.link }}">PCPartPicker list</a>
+          {%- endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+  {%- endif %}
+  <div>{{ <pager lower={page.lower} higher={page.higher} /> }}</div>
+</div>
+
+{% include "partials/lightbox.html" %}
+{% endblock content %}

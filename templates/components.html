@@ -1,0 +1,176 @@
+{#- Tera v2 components: registered globally, called as {{ <name arg="x" other={value} /> }}. -#}
+
+{#- A page's cover image, resized + cropped by Zola.
+    Picks the colocated `prefer` file, else cover.webp, else the first photo. -#}
+{% component cover(assets: array, width: integer, height: integer, class = "", alt = "", prefer = "cover.webp", eager = false) %}
+{%- set sorted = assets | sort -%}
+{%- set preferred = [a for a in sorted if a is ending_with(pat="/" ~ prefer)] -%}
+{%- set covers = [a for a in sorted if a is ending_with(pat="/cover.webp")] -%}
+{%- set photos = [a for a in sorted if a is ending_with(pat=".webp") or a is ending_with(pat=".jpg") or a is ending_with(pat=".png")] -%}
+{%- set src = preferred | first or covers | first or photos | first -%}
+{%- if src -%}
+{%- set img = resize_image(path=src, width=width, height=height, op="fill", format="webp", quality=75) -%}
+<img src="{{ img.url }}" width="{{ img.width }}" height="{{ img.height }}" alt="{{ alt }}" class="{{ class }}" loading="{{ 'eager' if eager else 'lazy' }}" decoding="async">
+{%- else -%}
+<div class="{{ class }} bg-3" style="aspect-ratio: {{ width }} / {{ height }}"></div>
+{%- endif -%}
+{% endcomponent cover %}
+
+{#- Photo card with a frosted-glass caption floating over the image. -#}
+{% component travel_card(page: map) %}
+<a class="card photo-card border-0 overflow-hidden h-100" href="{{ page.permalink | safe }}">
+  {{ <cover assets={page.assets} width={720} height={540} class="card-img object-fit-cover h-100" /> }}
+  <div class="card-img-overlay d-flex align-items-end p-2">
+    <div class="card card-translucent border-0 w-100 px-3 py-2">
+      <div class="fw-semibold">{{ page.title }}</div>
+      <div class="fs-sm fg-2">
+        {%- if page.taxonomies?.countries %}{{ page.taxonomies.countries[0] }} · {% endif %}{{ page.date | date(format="%b %Y") -}}
+      </div>
+    </div>
+  </div>
+</a>
+{% endcomponent travel_card %}
+
+{#- Project card: glass caption over the image, with a progress bar while unfinished. -#}
+{% component project_card(page: map) %}
+{%- set progress = page.extra?.progress or 100 -%}
+<a class="card photo-card border-0 overflow-hidden h-100" href="{{ page.permalink | safe }}">
+  {{ <cover assets={page.assets} width={720} height={540} class="card-img object-fit-cover h-100" /> }}
+  <div class="card-img-overlay d-flex align-items-end p-2">
+    <div class="card card-translucent border-0 w-100 px-3 py-2">
+      <div class="fw-semibold">{{ page.title }}</div>
+      {%- if progress < 100 %}
+      {{ <progress_bar value={progress} class="mt-1" /> }}
+      {%- endif %}
+    </div>
+  </div>
+</a>
+{% endcomponent project_card %}
+
+{#- Slim brand-coloured progress bar with its percentage. -#}
+{% component progress_bar(value: integer, class = "") %}
+<div class="d-flex align-items-center gap-2 fs-xs fg-2 {{ class }}">
+  <div class="progress flex-grow-1" role="progressbar" aria-label="Project progress"
+       aria-valuenow="{{ value }}" aria-valuemin="0" aria-valuemax="100" style="height: .375rem">
+    <div class="progress-bar theme-primary" style="width: {{ value }}%"></div>
+  </div>
+  <span>{{ value }}%</span>
+</div>
+{% endcomponent progress_bar %}
+
+{#- Album-style card for blog posts. -#}
+{#- Home page travel carousel: trips with [extra] slide = N, in that order, each showing the
+    wide slider.webp from its folder. Bootstrap 6 carousel (scroll-snap, loops, autoplays). -#}
+{% component travel_carousel(pages: array) %}
+{%- set slides = [p for p in pages if p.extra?.slide] | sort(attribute="extra.slide") -%}
+<div class="carousel slide carousel-overlay travel-carousel rounded-7 overflow-hidden" id="travel-carousel"
+     data-bs-autoplay="true" data-bs-interval="6000" aria-label="Featured trips">
+  <div class="carousel-inner">
+    {% for p in slides %}
+    {%- set src = [a for a in p.assets if a is ending_with(pat="/slider.webp")] | first %}
+    {%- set img = resize_image(path=src, width=2000, op="fit_width", format="webp", quality=80) %}
+    {%- set country = p.taxonomies?.countries | first if p.taxonomies?.countries else "" %}
+    <a class="carousel-item{% if loop.first %} active{% endif %}" href="{{ p.permalink | safe }}">
+      <img src="{{ img.url }}" width="{{ img.width }}" height="{{ img.height }}" alt=""
+           {%- if not loop.first %} loading="lazy"{% endif %} decoding="async">
+      <span class="travel-slide-label glass-pill">{{ p.title }}{% if country %}, {{ country }}{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="carousel-overlay-controls">
+    <button class="btn-icon glass-pill" type="button" data-bs-target="#travel-carousel" data-bs-slide="prev">
+      <span class="carousel-icon-prev" aria-hidden="true"></span><span class="visually-hidden">Previous</span>
+    </button>
+    <div class="carousel-indicators glass-pill">
+      {% for p in slides %}
+      <button type="button" data-bs-target="#travel-carousel" data-bs-slide-to="{{ loop.index0 }}"
+              {%- if loop.first %} class="active" aria-current="true"{% endif %} aria-label="{{ p.title }}"></button>
+      {% endfor %}
+    </div>
+    <button class="btn-icon glass-pill" type="button" data-bs-target="#travel-carousel" data-bs-slide="next">
+      <span class="carousel-icon-next" aria-hidden="true"></span><span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>
+{% endcomponent travel_carousel %}
+
+{#- A grid of 4:3 thumbnails that open in the lightbox. Usable straight from markdown:
+      {{ <photo_grid files={["a.webp", "b.webp"]} /> }}
+    files sit next to the page; alts (same order) and captions=true are optional.
+    notes (same order) gives a caption per photo, separate from its alt; empty strings get none.
+    A file containing "/" is a path from content/ (e.g. "projects/rocket-core/build-1.webp"),
+    for reusing another page's photo without keeping a second copy.
+    Output stays on few, never-blank lines so markdown keeps it as one HTML block. -#}
+{% component photo_grid(files: array, alts: array = [], captions: bool = false, notes: array = [], @page) -%}
+<div class="row row-cols-2 md:row-cols-4 g-3 photo-grid">
+{%- for f in files -%}
+{%- set src = f if "/" in f else page.colocated_path ~ f -%}
+{%- set thumb = resize_image(path=src, width=600, height=450, op="fill", format="webp", quality=75) -%}
+{%- set alt = alts[loop.index0] if alts | length > loop.index0 else "" -%}
+<figure class="col mb-0"><a class="d-block gallery-item rounded-7 overflow-hidden" href="{{ get_url(path=src) }}" data-bs-toggle="dialog" data-bs-target="#lightbox" data-lightbox><img class="d-block w-100 h-auto ratio-4x3 object-fit-cover" src="{{ thumb.url }}" width="600" height="450" alt="{{ alt }}" loading="lazy" decoding="async"></a>
+{%- set note = notes[loop.index0] if notes | length > loop.index0 else "" -%}
+{%- if note %}<figcaption class="fs-sm fg-2 text-center mt-2">{{ note }}</figcaption>{% elif captions and alt %}<figcaption class="fs-sm fg-2 text-center mt-2">{{ alt }}</figcaption>{% endif %}</figure>
+{%- endfor -%}
+</div>
+{%- endcomponent photo_grid %}
+
+{#- Centred home-page section title that links to the full page. -#}
+{% component section_title(title: string, href: string) %}
+<h2 class="fs-2xl text-center mb-3">
+  <a class="section-title" href="{{ href | safe }}">{{ title }}</a>
+</h2>
+{% endcomponent section_title %}
+
+{% component blog_card(page: map) %}
+<a class="card photo-card border-0 overflow-hidden h-100" href="{{ page.permalink | safe }}">
+  {{ <cover assets={page.assets} width={720} height={540} class="card-img object-fit-cover h-100" /> }}
+  <div class="card-img-overlay d-flex align-items-end p-2">
+    <div class="card card-translucent border-0 w-100 px-3 py-2">
+      <div class="fw-semibold">{{ page.title }}</div>
+      <div class="fs-sm fg-2">
+        {%- if page.taxonomies?.categories %}{{ page.taxonomies.categories[0] }} · {% endif %}{{ page.date | date(format="%b %Y") -}}
+      </div>
+    </div>
+  </div>
+</a>
+{% endcomponent blog_card %}
+
+{#- Filter chips for a taxonomy, with "All" linking back to the section. -#}
+{% component term_chips(kind: string, all_url: string, current = "") %}
+{%- set taxonomy = get_taxonomy(kind=kind) -%}
+{%- set off = "btn-outline theme-secondary" -%}
+{%- set on = "btn-solid theme-primary" -%}
+<nav class="d-flex flex-wrap gap-2" aria-label="Filter">
+  <a class="btn-sm rounded-pill {{ off if current else on }}" href="{{ all_url }}">All</a>
+  {%- for t in taxonomy.items | sort(attribute="name") %}
+  <a class="btn-sm rounded-pill {{ on if current == t.name else off }}" href="{{ t.permalink | safe }}">
+    {{ t.name }} <span class="opacity-50">{{ t.pages | length }}</span>
+  </a>
+  {%- endfor %}
+</nav>
+{% endcomponent term_chips %}
+
+{#- Older / newer links at the foot of a post. -#}
+{% component pager(lower, higher) %}
+{%- if lower or higher %}
+<nav class="d-flex justify-content-between gap-3 border-top pt-4 mt-5" aria-label="More posts">
+  {%- if lower %}
+  <a class="d-flex align-items-center gap-2" href="{{ lower.permalink | safe }}">
+    <svg class="bi" aria-hidden="true"><use href="#chevron-left"></use></svg>{{ lower.title }}
+  </a>
+  {%- else %}<span></span>{% endif %}
+  {%- if higher %}
+  <a class="d-flex align-items-center gap-2 text-end" href="{{ higher.permalink | safe }}">
+    {{ higher.title }}<svg class="bi" aria-hidden="true"><use href="#chevron-right"></use></svg>
+  </a>
+  {%- endif %}
+</nav>
+{%- endif %}
+{% endcomponent pager %}
+{#- The four "what I do" icons from the old About section. -#}
+{#- Round headshot, resized by Zola. -#}
+{% component headshot(assets: array, size = 160) %}
+{%- set src = [a for a in assets if a is ending_with(pat="/headshot.webp")] | first -%}
+{%- set img = resize_image(path=src, width=size * 2, height=size * 2, op="fill", format="webp", quality=85) -%}
+<img src="{{ img.url }}" width="{{ size }}" height="{{ size }}" alt="Tyler Lee" class="rounded-circle border border-3 shadow-sm object-fit-cover">
+{% endcomponent headshot %}

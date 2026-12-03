@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{#- Plain content page: title, subheader, markdown. -#}
+{% block content %}
+<div class="container py-5">
+  <header class="mb-4">
+    <h1 class="fs-4xl fw-bold">{{ page.title }}</h1>
+  </header>
+  <article class="post-content">
+    {#- extra.list_hidden: list every page marked extra.hidden (used on /dev/). -#}
+    {%- if page.extra?.list_hidden %}
+    {%- set root = get_section(path="_index.md") %}
+    <h3>Hidden Pages</h3>
+    <p>Reachable by URL but not linked from the menus (pages with <code>hidden = true</code>; kept out of search engines).</p>
+    <ul>
+      {%- for p in root.pages | sort(attribute="title") %}
+      {%- if p.extra?.hidden %}
+      <li><a href="{{ p.permalink | safe }}">{{ p.title }}</a> <span class="fg-3">{{ p.path }}</span></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {{ page.content | safe }}
+  </article>
+</div>
+{% endblock content %}

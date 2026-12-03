@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{#- Buttons that play colocated clips, from extra.sounds = [{ name, file }]. Used by /ron/.
+    One player: pressing a button stops whatever is playing and starts its clip. -#}
+{% block content %}
+<div class="container py-5">
+  <header class="mb-4">
+    <h1 class="fs-4xl fw-bold">{{ page.title }}</h1>
+  </header>
+  <div class="row row-cols-2 sm:row-cols-3 md:row-cols-4 lg:row-cols-6 g-3 soundboard">
+    {% for s in page.extra.sounds %}
+    <div class="col">
+      <button type="button" class="btn-outline theme-primary w-100 h-100 py-3 fw-semibold"
+              data-sound="{{ get_url(path=page.colocated_path ~ s.file) }}">{{ s.name }}</button>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<script>
+(() => {
+  const player = new Audio()
+  let current = null
+  const stop = () => current?.classList.remove('active')
+  player.addEventListener('ended', stop)
+  document.querySelector('.soundboard').addEventListener('click', event => {
+    const btn = event.target.closest('[data-sound]')
+    if (!btn) return
+    stop()
+    player.src = btn.dataset.sound
+    player.currentTime = 0
+    player.play()
+    current = btn
+    btn.classList.add('active')
+  })
+})()
+</script>
+{% endblock content %}

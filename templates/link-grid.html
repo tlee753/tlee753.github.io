@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{#- Groups of link tiles, from [[extra.groups]] (name + links = [{ name, url }]). Used by /start/. -#}
+{% block content %}
+<div class="container py-5">
+  <header class="mb-4">
+    <h1 class="fs-4xl fw-bold">{{ page.title }}</h1>
+  </header>
+  {% for group in page.extra.groups %}
+  <section class="mt-4">
+    {%- if group?.name %}<h2 class="fs-lg fw-semibold fg-2 mb-3">{{ group.name }}</h2>{% endif %}
+    <div class="row row-cols-2 sm:row-cols-3 md:row-cols-4 lg:row-cols-6 g-3">
+      {% for link in group.links %}
+      <div class="col">
+        <a class="card link-tile h-100 px-3 py-3 text-center fw-semibold" href="{{ link.url }}">{{ link.name }}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock content %}

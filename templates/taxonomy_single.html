@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{# Shared by /countries/<name>/ (travel) and /categories/<name>/ (blog). #}
+{% block content %}
+{%- set is_travel = taxonomy.name == "countries" -%}
+{%- set home = get_section(path="travel/_index.md" if is_travel else "blog/_index.md") -%}
+<div class="container py-5">
+  <header class="mb-4">
+    <a class="fs-sm" href="{{ home.permalink | safe }}">{{ home.title }}</a>
+    <h1 class="fs-4xl fw-bold">{{ term.name }}</h1>
+    <p class="fs-lg fg-2">{{ term.pages | length }} post{{ "" if term.pages | length == 1 else "s" }}</p>
+    {{ <term_chips kind={taxonomy.name} all_url={home.permalink} current={term.name} /> }}
+  </header>
+
+  <div class="row row-cols-1 sm:row-cols-2 lg:row-cols-3 xl:row-cols-4 g-3 mt-4">
+    {% for page in term.pages %}
+    <div class="col">{% if is_travel %}{{ <travel_card page={page} /> }}{% else %}{{ <blog_card page={page} /> }}{% endif %}</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock content %}

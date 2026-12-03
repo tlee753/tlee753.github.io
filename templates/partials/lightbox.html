@@ -1,0 +1,14 @@
+{# Full-screen photo viewer. Opened by any [data-lightbox] link; wired up in js/site.js. #}
+<dialog class="dialog dialog-fullscreen lightbox" id="lightbox" aria-label="Photo viewer">
+  <img class="lightbox-img" alt="">
+  <div class="lightbox-counter glass-pill fs-sm" aria-live="polite"></div>
+  <button type="button" class="btn-icon glass-pill lightbox-close" data-bs-dismiss="dialog" aria-label="Close">
+    <svg class="bi" aria-hidden="true"><use href="#x-lg"></use></svg>
+  </button>
+  <button type="button" class="btn-icon glass-pill lightbox-prev" data-lightbox-step="-1" aria-label="Previous photo">
+    <svg class="bi" aria-hidden="true"><use href="#chevron-left"></use></svg>
+  </button>
+  <button type="button" class="btn-icon glass-pill lightbox-next" data-lightbox-step="1" aria-label="Next photo">
+    <svg class="bi" aria-hidden="true"><use href="#chevron-right"></use></svg>
+  </button>
+</dialog>

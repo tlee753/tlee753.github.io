@@ -1,0 +1,45 @@
+{%- set here = current_path or "/" -%}
+<nav class="navbar md:navbar-expand navbar-translucent fixed-top" aria-label="Main">
+  <div class="container">
+    <button class="btn-icon navbar-toggler me-2" type="button"
+            data-bs-toggle="drawer" data-bs-target="#nav-drawer"
+            aria-controls="nav-drawer" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+
+    <a class="navbar-brand fw-bold" href="{{ config.base_url }}/">{{ config.title }}</a>
+
+    <div class="d-flex align-items-center gap-1 ms-auto md:order-last">
+      <button class="btn-icon" id="theme-toggle" type="button"
+              data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false"
+              aria-label="Toggle theme">
+        <svg class="bi" aria-hidden="true"><use id="theme-icon" href="#theme-auto"></use></svg>
+      </button>
+      <div class="menu" aria-labelledby="theme-toggle" style="--bs-menu-min-width: 8rem">
+        {% for mode in ["light", "dark", "auto"] %}
+        <button type="button" class="menu-item" data-bs-theme-value="{{ mode }}" aria-pressed="false">
+          <svg class="bi opacity-50" aria-hidden="true"><use href="#theme-{{ mode }}"></use></svg>{{ mode | capitalize }}
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <dialog class="drawer drawer-top drawer-translucent nav-drawer" id="nav-drawer" aria-labelledby="nav-drawer-title">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="nav-drawer-title">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body">
+        <ul class="navbar-nav ms-auto">
+          {% for item in config.extra.menu %}
+          {%- set active = here is starting_with(pat=item.link) -%}
+          <li class="nav-item">
+            <a class="nav-link{% if active %} active{% endif %}" href="{{ item.link }}"
+               {%- if active %} aria-current="page"{% endif %}>{{ item.name }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </dialog>
+  </div>
+</nav>

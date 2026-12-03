@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set home = get_section(path="travel/_index.md" if taxonomy.name == "countries" else "blog/_index.md") -%}
+<div class="container py-5">
+  <h1 class="fs-4xl fw-bold mb-4">{{ taxonomy.name | capitalize }}</h1>
+  {{ <term_chips kind={taxonomy.name} all_url={home.permalink} /> }}
+</div>
+{% endblock content %}

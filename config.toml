@@ -1,0 +1,38 @@
+base_url = "https://tlee753.com"
+title = "Tyler Lee"
+description = "Leader // Explorer // Engineer"
+author = "Tyler Lee"
+default_language = "en"
+
+compile_sass = true
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+taxonomies = [
+  { name = "countries", feed = false },
+  { name = "categories", feed = false },
+]
+
+[markdown]
+# Adds loading="lazy" decoding="async" to every markdown image
+lazy_async_image = true
+smart_punctuation = true
+
+# Code blocks: colours are inlined with light-dark(), so they follow the theme switcher
+# (Bootstrap sets color-scheme from data-bs-theme).
+[markdown.highlighting]
+light_theme = "github-light"
+dark_theme = "github-dark"
+
+[extra]
+menu = [
+  { name = "About", link = "/about/" },
+  { name = "Projects", link = "/projects/" },
+  { name = "Travel", link = "/travel/" },
+  { name = "Blog", link = "/blog/" },
+]
+social = [
+  { name = "GitHub", icon = "github", link = "https://github.com/tlee753" },
+  { name = "LinkedIn", icon = "linkedin", link = "https://www.linkedin.com/in/tlee753" },
+]

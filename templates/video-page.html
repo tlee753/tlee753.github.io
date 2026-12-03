@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{#- A single embedded video ([extra] video = embed URL), as large as fits: full width, but never
+    taller than the window allows. [extra] ratio = the film's width/height (default 16:9), so a
+    widescreen film isn't letterboxed inside the player. -#}
+{% block content %}
+<div class="container py-5">
+  <header class="mb-4">
+    <h1 class="fs-4xl fw-bold">{{ page.title }}</h1>
+  </header>
+  <div class="video-frame mx-auto" style="--ratio: {{ page.extra?.ratio or 1.7778 }}">
+    <iframe src="{{ page.extra.video }}" title="{{ page.title }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  {%- if page.content %}<article class="post-content mt-4">{{ page.content | safe }}</article>{% endif %}
+</div>
+{% endblock content %}
