@@ -2,7 +2,6 @@
 title = "Lifestyle Budget"
 date = 2017-09-06
 weight = 25
-aliases = ["/lifestyle-budget/"]
 
 [extra]
 progress = 20

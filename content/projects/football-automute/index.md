@@ -2,7 +2,6 @@
 title = "Football Automute"
 date = 2019-11-13
 weight = 1
-aliases = ["/football-automute/"]
 
 [extra]
 progress = 60

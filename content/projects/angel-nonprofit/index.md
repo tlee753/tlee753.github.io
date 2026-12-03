@@ -2,7 +2,6 @@
 title = "Angel Nonprofit"
 date = 2019-07-04
 weight = 2
-aliases = ["/angel-nonprofit/"]
 
 [extra]
 progress = 40

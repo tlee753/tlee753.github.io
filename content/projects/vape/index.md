@@ -2,7 +2,6 @@
 title = "Venusian Atmospheric Probe Explorer"
 date = 2019-09-06
 weight = 3
-aliases = ["/vape/"]
 
 [extra]
 banner = "cfd-1.webp"  # page banner (instead of a separate background.webp)
@@ -222,7 +221,7 @@ Between hardware and software, this is the easy one, so I'll start with it. In f
 </div>
 
 ### Hardware
-This is the fun part, I really believe in lowering barriers to entry and while there are some open source satellite concepts out there, they just aren't robust enough in my opinion. From a previous project on a [Raspberry Pi powered rocket core](/rocket-core/) I believe there is a niche for a hyper low cost cubesat hardware/software framework. I started developing a model until I found Goddard's b-e-a-u-tiful Pi Sat Concept. It incorporates so many wonderful ideas: modular design, easy upgradability, wide spread knowledge of how to program with a plethora of resources - I dare say it is exactly what I was hoping to build. Of course, for the Venusian probe it will definitely have to be tested in rugged conditions and heavily flattened down into a soldered package.
+This is the fun part, I really believe in lowering barriers to entry and while there are some open source satellite concepts out there, they just aren't robust enough in my opinion. From a previous project on a [Raspberry Pi powered rocket core](/projects/rocket-core/) I believe there is a niche for a hyper low cost cubesat hardware/software framework. I started developing a model until I found Goddard's b-e-a-u-tiful Pi Sat Concept. It incorporates so many wonderful ideas: modular design, easy upgradability, wide spread knowledge of how to program with a plethora of resources - I dare say it is exactly what I was hoping to build. Of course, for the Venusian probe it will definitely have to be tested in rugged conditions and heavily flattened down into a soldered package.
 
 {{ <photo_grid files={["projects/rocket-core/build-1.webp", "flight-stack.webp", "pi-sat.webp"]} alts={["Rocket Core, as configured for high altitude balloon flight", "Early flight stack concept, using a Pi Zero for processing", "Goddard's Pi Satellite \"Dev Kit\": Pi Compute Module, Raspberry Pi 40 pin header and a standard PC 104 stackable satellite bus"]} captions={true} /> }}
 

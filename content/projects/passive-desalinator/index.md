@@ -2,7 +2,6 @@
 title = "Passive Desalinator"
 date = 2017-09-06
 weight = 17
-aliases = ["/passive-desalinator/"]
 
 [extra]
 progress = 50

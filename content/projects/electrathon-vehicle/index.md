@@ -2,7 +2,6 @@
 title = "Electrathon Vehicle"
 date = 2017-09-06
 weight = 15
-aliases = ["/electrathon-vehicle/"]
 
 [extra]
 banner = "welding-1.webp"  # page banner (instead of a separate background.webp)

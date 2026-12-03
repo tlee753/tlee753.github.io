@@ -2,7 +2,6 @@
 title = "Chess Visualizer"
 date = 2017-09-06
 weight = 10
-aliases = ["/chess-visualizer/"]
 
 [extra]
 banner = "frontend-2.1.webp"  # page banner (instead of a separate background.webp)

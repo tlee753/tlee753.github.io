@@ -2,7 +2,6 @@
 title = "Performance Computers"
 date = 2017-09-06
 weight = 6
-aliases = ["/performance-computers/"]
 
 [extra]
 banner = "ascension-4.webp"  # page banner (instead of a separate background.webp)

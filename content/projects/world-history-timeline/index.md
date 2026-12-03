@@ -2,7 +2,6 @@
 title = "History Timeline"
 date = 2017-09-06
 weight = 24
-aliases = ["/world-history-timeline/"]
 
 [extra]
 banner = "version-3.webp"  # page banner (instead of a separate background.webp)

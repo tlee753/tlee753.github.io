@@ -2,7 +2,6 @@
 title = "School Projects"
 date = 2019-07-27
 weight = 22
-aliases = ["/school-projects/"]
 
 [extra]
 progress = 100

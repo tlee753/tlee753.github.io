@@ -144,7 +144,10 @@ body
 // Home: one fixed photo behind everything; frosted (card-translucent) panels scroll over it.
 .page-backdrop
   position: fixed
-  inset: 0
+  // Sized to the *largest* viewport (browser toolbars hidden), not the current one, so the
+  // photo doesn't resize as mobile toolbars collapse and expand while scrolling.
+  inset: 0 0 auto
+  height: 100lvh
   z-index: -1
   background: var(--bg-dark) no-repeat
   background-size: cover
@@ -418,6 +421,8 @@ pre.giallo
 
 .post-content
   line-height: 1.7
+  // Long URLs (VAPE sources, PCPartPicker links…) wrap instead of pushing the page sideways.
+  overflow-wrap: break-word
 
   img,
   video

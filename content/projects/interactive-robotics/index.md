@@ -2,7 +2,6 @@
 title = "Interactive Robotics"
 date = 2017-09-06
 weight = 16
-aliases = ["/interactive-robotics/"]
 
 [extra]
 progress = 100

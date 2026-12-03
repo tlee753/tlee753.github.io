@@ -2,7 +2,6 @@
 title = "Text Server"
 date = 2017-09-06
 weight = 21
-aliases = ["/text-server/"]
 
 [extra]
 progress = 100

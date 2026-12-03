@@ -2,7 +2,6 @@
 title = "About"
 description = "Things I love"
 template = "about.html"
-aliases = ["/contact/"]
 
 [extra]
 # image = <image>.webp in this folder. link: a URL, or "@/<page>/index.md" for a page

@@ -2,7 +2,6 @@
 title = "Vestibular Balance"
 date = 2019-11-09
 weight = 4
-aliases = ["/vestibular-balance/"]
 
 [extra]
 progress = 90

@@ -2,7 +2,6 @@
 title = "Automated Can Crusher"
 date = 2017-09-06
 weight = 28
-aliases = ["/automated-can-crusher/"]
 
 [extra]
 progress = 100

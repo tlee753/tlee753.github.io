@@ -2,7 +2,6 @@
 title = "Homelab"
 date = 2017-09-06
 weight = 27
-aliases = ["/homelab/"]
 
 [extra]
 progress = 60

@@ -2,7 +2,6 @@
 title = "Ricing"
 date = 2017-04-06
 weight = 20
-aliases = ["/ricing/"]
 
 [extra]
 banner = "red.webp"  # page banner (instead of a separate background.webp)

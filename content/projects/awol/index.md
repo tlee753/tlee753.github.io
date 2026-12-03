@@ -2,7 +2,6 @@
 title = "Awol App"
 date = 2019-07-04
 weight = 19
-aliases = ["/awol/"]
 
 [extra]
 progress = 50

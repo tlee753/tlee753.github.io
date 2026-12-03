@@ -2,7 +2,6 @@
 title = "Plane Tracker"
 date = 2017-09-06
 weight = 11
-aliases = ["/plane-tracker/"]
 
 [extra]
 banner = "mock-1-mech-2.webp"  # page banner (instead of a separate background.webp)

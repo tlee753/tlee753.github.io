@@ -2,7 +2,6 @@
 title = "Finance Club"
 date = 2017-09-06
 weight = 26
-aliases = ["/finance-club/", "/pfc/"]
 
 [extra]
 progress = 40

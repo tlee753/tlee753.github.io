@@ -2,7 +2,6 @@
 title = "High Altitude Ballooning"
 date = 2019-05-27
 weight = 5
-aliases = ["/hab/"]
 
 [extra]
 banner = "bottom.webp"  # page banner (instead of a separate background.webp)

@@ -2,7 +2,6 @@
 title = "Rocket Core"
 date = 2017-04-06
 weight = 12
-aliases = ["/rocket-core/"]
 
 [extra]
 progress = 90

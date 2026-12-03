@@ -2,7 +2,6 @@
 title = "Stock Dashboard"
 date = 2017-09-06
 weight = 23
-aliases = ["/stock-dashboard/"]
 
 [extra]
 progress = 80

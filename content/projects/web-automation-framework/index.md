@@ -2,7 +2,6 @@
 title = "Web Automation Framework"
 date = 2018-09-01
 weight = 14
-aliases = ["/web-automation-framework/"]
 
 [extra]
 progress = 90

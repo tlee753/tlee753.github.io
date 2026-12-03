@@ -2,7 +2,6 @@
 title = "Image Manipulation"
 date = 2017-09-06
 weight = 13
-aliases = ["/image-manipulation/"]
 
 [extra]
 banner = "Linux.webp"  # page banner (instead of a separate background.webp)

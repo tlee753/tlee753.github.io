@@ -2,7 +2,6 @@
 title = "Eagle Scout Project"
 date = 2017-09-06
 weight = 9
-aliases = ["/eagle-scout-project/"]
 
 [extra]
 progress = 100

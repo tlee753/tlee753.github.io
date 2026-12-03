@@ -2,7 +2,6 @@
 title = "Web Development"
 date = 2017-04-06
 weight = 18
-aliases = ["/web-development/"]
 
 [extra]
 progress = 100
