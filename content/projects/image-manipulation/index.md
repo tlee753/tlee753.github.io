@@ -5,7 +5,7 @@ weight = 13
 
 [extra]
 banner = "Linux.webp"  # page banner (instead of a separate background.webp)
-progress = 80
+progress = 100
 +++
 
 Since getting into web development, I've constantly found myself looking for a quick way to remove backgrounds from images as well as occasionally converting a range of colors to another color (creating all white pictures from sponsor logos for example). While there are plenty of high level programs that achieve this functionality (photoshop, gimp, powerpoint) this is such a common design challenge that I decided to create my own quick and dirty program to do so.

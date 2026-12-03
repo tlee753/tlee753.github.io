@@ -4,7 +4,7 @@ date = 2018-09-01
 weight = 14
 
 [extra]
-progress = 90
+progress = 100
 +++
 
 Just a simple to use, extremely portable, cross-platform, command line operable, java-based, Selenium + testNG framework for web automation testing on the usual suspects of browsers. Tutorial videos to come eventually...

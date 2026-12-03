@@ -4,7 +4,7 @@ date = 2019-11-09
 weight = 4
 
 [extra]
-progress = 90
+progress = 100
 +++
 
 This is a simple to use Windows Application that allows old Wii balance boards to be used to aid vestibular patients with their balance. The system provides an incredibly low cost alternative for self monitoring equilibrium.

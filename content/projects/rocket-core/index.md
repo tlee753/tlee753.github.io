@@ -4,7 +4,7 @@ date = 2017-04-06
 weight = 12
 
 [extra]
-progress = 90
+progress = 100
 +++
 
 With space fairing payloads being more commonplace then ever before, continuing to diminish the cost per launch is critical. In order to prevent loss of valuable rocket components and increase reusability, I've decided to research the idea of intercepting parts before hitting the bottom of the ocean.

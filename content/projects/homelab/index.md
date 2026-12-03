@@ -4,7 +4,7 @@ date = 2017-09-06
 weight = 27
 
 [extra]
-progress = 60
+progress = 100
 +++
 
 After continuously running increasingly more powerful servers under my bed throughout the years, I've realized I need to go ahead and take the next step by getting entreprise grade hardware and running everything a little bit more cleanly and powerfully.
