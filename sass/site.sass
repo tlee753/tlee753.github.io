@@ -163,6 +163,9 @@ body
 footer
   background-color: color-mix(in oklch, var(--bs-bg-body) 80%, transparent)
   backdrop-filter: blur(5px) saturate(180%)
+  // Paint the footer colour well below the page so an overscroll bounce on phones shows footer,
+  // not a bare edge. Shadows don't add scrollable area. Offset = spread, so nothing shows above.
+  box-shadow: 0 50vh 0 50vh color-mix(in oklch, var(--bs-bg-body) 80%, transparent)
 
 // Home section titles are links to the full page.
 .section-title
