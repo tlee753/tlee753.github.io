@@ -13,7 +13,7 @@ So this is a fun little idea thats been noodling around, I was curious where the
 
 I wanted a championship to always provide a city with some score, albeit with more recent ones counting for more, so I decide on a simple inversion of years since championship. So the current champions in any sport will get a score of `1 / 1 = 1` while a championship 50 years ago would provide `1 / 50 = 0.02` points to a city's heat index. Stil counts for something, it will always be greater than `0` but you can see how strong the recency bias is.
 
-This quickly divulged into figuring out which city is the current pro sports champion based the combined scores of all pro sports championships in each city. A champion of champions if you will. Spoilers, as of writing this its currently `Los Angeles` with a score of `3.303`.
+This quickly divulged into figuring out which city is the current pro sports champion based the combined scores of all pro sports championships in each city. A champion of champions if you will. Spoilers, as of December 2026 its currently `Los Angeles` with a score of `3.096`.
 
 Numbers are fun, but the whole goal is to look at geography and see where I need to move to. I dusted off the charting library (Apache ECharts these days) and mapped out the scores. Also, soooorry Canada, your data isn't on this US map...
 
@@ -21,9 +21,9 @@ The redder the better, and Los Angeles sticks out like a sore thumb. The East Co
 
 <div id="champ-map" class="chart chart-tall"></div>
 
-Now to break down the data further. This is a chart of every city that has ever won a championship and the current points distribution across the five major sports. Keep in mind that a current year champion in a sport will get 1 full point, so you can easily pick out the current winners (Las Vegas in hockey, Denver in basketball).
+Now to break down the data further. This is a chart of every city that has ever won a championship and the current points distribution across the five major sports. Keep in mind that a current year champion in a sport will get 1 full point, so you can easily pick out the current winners (Raleigh in hockey, New York in basketball).
 
-I found it interesting that the only cities to have won in every sport are New York, Los Angeles, Chicago, and DC - although Denver, Boston, Toronto, and St. Louis are quite close. It also tickles me that New York has such a high baseball score despite not having won a world series since the 2009 Yankees...
+I found it interesting that the only cities to have won in every sport are New York, Los Angeles, Chicago, DC, and now Miami - although Denver, Boston, Toronto, St. Louis, Philadelphia, and Dallas are quite close. It also tickles me that New York has such a high baseball score despite not having won a world series since the 2009 Yankees...
 
 <div id="champ-index" class="chart chart-tall"></div>
 
@@ -38,6 +38,8 @@ In recent times, Los Angeles has seen a number of spikes with a peak during the 
 <div id="champ-history" class="chart chart-tall"></div>
 
 <script>
+// Data files are copies from github.com/tlee753/champion-heat-index (its README has the copy command).
+
 // CHAMP MAP: hexagon per city on a US map, coloured by heat index.
 chart('champ-map', async () => {
   const [usa, cities] = await Promise.all([
@@ -120,135 +122,29 @@ chart('champ-history', async () => {
 </script>
 
 ### Parsed Data
-Should anyone care to spot check my data :)
+Should anyone care to spot check my data :) The winners, scores, and the script that crunches them all live on Github.
 
-<div class="scroll-table" markdown="1">
-
-| Year | MLB | NFL | NBA | MLS | NHL |
-| ---- | --- | --- | --- | --- | --- |
-| 1903 | Boston |  |  |  |  |
-| 1904 |  |  |  |  |  |
-| 1905 | New York |  |  |  |  |
-| 1906 | Chicago |  |  |  |  |
-| 1907 | Chicago |  |  |  |  |
-| 1908 | Chicago |  |  |  |  |
-| 1909 | Pittsburg |  |  |  |  |
-| 1910 | Philadelphia |  |  |  |  |
-| 1911 | Philadelphia |  |  |  |  |
-| 1912 | Boston |  |  |  |  |
-| 1913 | Philadelphia |  |  |  |  |
-| 1914 | Boston |  |  |  |  |
-| 1915 | Boston |  |  |  |  |
-| 1916 | Boston |  |  |  |  |
-| 1917 | Chicago |  |  |  |  |
-| 1918 | Boston |  |  |  |  |
-| 1919 | Cincinatti |  |  |  |  |
-| 1920 | Cleveland |  |  |  |  |
-| 1921 | New York |  |  |  |  |
-| 1922 | New York |  |  |  |  |
-| 1923 | New York |  |  |  |  |
-| 1924 | DC |  |  |  |  |
-| 1925 | Pittsburg |  |  |  |  |
-| 1926 | St. Louis |  |  |  |  |
-| 1927 | New York |  |  |  | Ottawa |
-| 1928 | New York |  |  |  | New York |
-| 1929 | Philadelphia |  |  |  | Boston |
-| 1930 | Philadelphia |  |  |  | Montreal |
-| 1931 | St. Louis |  |  |  | Montreal |
-| 1932 | New York |  |  |  | Toronto |
-| 1933 | New York |  |  |  | New York |
-| 1934 | St. Louis |  |  |  | Chicago |
-| 1935 | Detroit |  |  |  | Montreal |
-| 1936 | New York |  |  |  | Detroit |
-| 1937 | New York |  |  |  | Detroit |
-| 1938 | New York |  |  |  | Chicago |
-| 1939 | New York |  |  |  | Boston |
-| 1940 | Cincinatti |  |  |  | New York |
-| 1941 | New York |  |  |  | Boston |
-| 1942 | St. Louis |  |  |  | Toronto |
-| 1943 | New York |  |  |  | Detroit |
-| 1944 | St. Louis |  |  |  | Montreal |
-| 1945 | Detroit |  |  |  | Toronto |
-| 1946 | St. Louis |  |  |  | Montreal |
-| 1947 | New York |  | Philadelphia |  | Toronto |
-| 1948 | Cleveland |  | Baltimore |  | Toronto |
-| 1949 | New York |  | Minneapolis |  | Toronto |
-| 1950 | New York |  | Minneapolis |  | Detroit |
-| 1951 | New York |  | Rochester |  | Toronto |
-| 1952 | New York |  | Minneapolis |  | Detroit |
-| 1953 | New York |  | Minneapolis |  | Montreal |
-| 1954 | New York |  | Minneapolis |  | Detroit |
-| 1955 | New York |  | New York |  | Detroit |
-| 1956 | New York |  | Philadelphia |  | Montreal |
-| 1957 | Milwaukee |  | Boston |  | Montreal |
-| 1958 | New York |  | St. Louis |  | Montreal |
-| 1959 | Los Angeles |  | Boston |  | Montreal |
-| 1960 | Pittsburg |  | Boston |  | Montreal |
-| 1961 | New York |  | Boston |  | Chicago |
-| 1962 | New York |  | Boston |  | Toronto |
-| 1963 | Los Angeles |  | Boston |  | Toronto |
-| 1964 | St. Louis |  | Boston |  | Toronto |
-| 1965 | Los Angeles |  | Boston |  | Montreal |
-| 1966 | Baltimore |  | Boston |  | Montreal |
-| 1967 | St. Louis | Green Bay | Philadelphia |  | Toronto |
-| 1968 | Detroit | Green Bay | Boston |  | Montreal |
-| 1969 | New York | New York | Boston |  | Montreal |
-| 1970 | Baltimore | Kansas City | New York |  | Boston |
-| 1971 | Pittsburg | Baltimore | Milwaukee |  | Montreal |
-| 1972 | Oakland | Dallas | Los Angeles |  | Boston |
-| 1973 | Oakland | Miami | New York |  | Montreal |
-| 1974 | Oakland | Miami | Boston |  | Philadelphia |
-| 1975 | Cincinatti | Pittsburg | Oakland |  | Philadelphia |
-| 1976 | Cincinatti | Pittsburg | Boston |  | Montreal |
-| 1977 | New York | Oakland | Portland |  | Montreal |
-| 1978 | New York | Dallas | DC |  | Montreal |
-| 1979 | Pittsburg | Pittsburg | Seattle |  | Montreal |
-| 1980 | Philadelphia | Pittsburg | Los Angeles |  | New York |
-| 1981 | Los Angeles | Oakland | Boston |  | New York |
-| 1982 | St. Louis | San Francisco | Los Angeles |  | New York |
-| 1983 | Baltimore | DC | Philadelphia |  | New York |
-| 1984 | Detroit | Los Angeles | Boston |  | Edmonton |
-| 1985 | Kansas City | San Francisco | Los Angeles |  | Edmonton |
-| 1986 | New York | Chicago | Boston |  | Montreal |
-| 1987 | Minneapolis | New York | Los Angeles |  | Edmonton |
-| 1988 | Los Angeles | DC | Los Angeles |  | Edmonton |
-| 1989 | Oakland | San Francisco | Detroit |  | Calgary |
-| 1990 | Cincinatti | San Francisco | Detroit |  | Edmonton |
-| 1991 | Minneapolis | New York | Chicago |  | Pittsburg |
-| 1992 | Toronto | DC | Chicago |  | Pittsburg |
-| 1993 | Toronto | Dallas | Chicago |  | Montreal |
-| 1994 |  | Dallas | Houston |  | New York |
-| 1995 | Atlanta | San Francisco | Houston |  | Newark |
-| 1996 | New York | Dallas | Chicago | DC | Denver |
-| 1997 | Miami | Green Bay | Chicago | DC | Detroit |
-| 1998 | New York | Denver | Chicago | Chicago | Detroit |
-| 1999 | New York | Denver | San Antonio | DC | Dallas |
-| 2000 | New York | St. Louis | Los Angeles | Kansas City | Newark |
-| 2001 | Phoenix | Baltimore | Los Angeles | San Jose | Denver |
-| 2002 | Los Angeles | Boston | Los Angeles | Los Angeles | Detroit |
-| 2003 | Miami | Tampa Bay | San Antonio | San Jose | Newark |
-| 2004 | Boston | Boston | Detroit | DC | Tampa Bay |
-| 2005 | Chicago | Boston | San Antonio | Los Angeles |  |
-| 2006 | St. Louis | Pittsburg | Miami | Houston | Raleigh |
-| 2007 | Boston | Indianapolis | San Antonio | Houston | Los Angeles |
-| 2008 | Philadelphia | New York | Boston | Columbus | Detroit |
-| 2009 | New York | Pittsburg | Los Angeles | Salt Lake City | Pittsburg |
-| 2010 | San Francisco | New Orleans | Los Angeles | Denver | Chicago |
-| 2011 | St. Louis | Green Bay | Dallas | Los Angeles | Boston |
-| 2012 | San Francisco | New York | Miami | Los Angeles | Los Angeles |
-| 2013 | Boston | Baltimore | Miami | Kansas City | Chicago |
-| 2014 | San Francisco | Seattle | San Antonio | Los Angeles | Los Angeles |
-| 2015 | Kansas City | Boston | Oakland | Portland | Chicago |
-| 2016 | Chicago | Denver | Cleveland | Seattle | Pittsburg |
-| 2017 | Houston | Boston | Oakland | Toronto | Pittsburg |
-| 2018 | Boston | Philadelphia | Oakland | Atlanta | DC |
-| 2019 | DC | Boston | Toronto | Seattle | St. Louis |
-| 2020 | Los Angeles | Kansas City | Los Angeles | Columbus | Tampa Bay |
-| 2021 | Atlanta | Tampa Bay | Milwaukee | New York | Tampa Bay |
-| 2022 | Houston | Los Angeles | San Francisco | Los Angeles | Denver |
-| 2023 |  | Kansas City | Denver |  | Las Vegas |
-
+<div class="post-buttons">
+<a class="btn-outline theme-primary btn-sm" href="https://github.com/tlee753/champion-heat-index">Github</a>
+<a class="btn-outline theme-primary btn-sm" href="https://github.com/tlee753/champion-heat-index/blob/main/data/winners.csv">Winners CSV</a>
 </div>
+
+<table id="champ-winners"></table>
+
+<script>
+// WINNERS: every champion by year, from the repo's input file.
+loadCSV('winners.csv').then(rows => {
+  const table = document.getElementById('champ-winners')
+  const columns = Object.keys(rows[0])
+  const head = table.createTHead().insertRow()
+  columns.forEach(c => head.append(Object.assign(document.createElement('th'), { textContent: c })))
+  const body = table.createTBody()
+  rows.forEach(row => {
+    const tr = body.insertRow()
+    columns.forEach(c => { tr.insertCell().textContent = row[c] })
+  })
+})
+</script>
 
 ### Sources
 - MLB
