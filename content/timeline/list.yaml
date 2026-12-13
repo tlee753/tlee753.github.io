@@ -1,0 +1,53 @@
+# One entry per year, oldest first. Each event: title, and optionally desc and
+# page (a page on this site: the event links to it and shows its cover photo).
+- year: 2014
+  events:
+    - title: Northern Tier
+      desc: A Boy Scout High Adventure canoe expedition through the waters between the United States and Canada.
+      page: travel/border-waters/index.md
+    - title: EAA Oshkosh
+      desc: The greatest plane show on Earth.
+      page: travel/oshkosh/index.md
+
+- year: 2015
+  events:
+    - title: Eagle Scout
+      desc: Designed, funded and built eight art displays for my high school's art department.
+      page: projects/eagle-scout-project/index.md
+    - title: Graduated high school
+      desc: Capped off by the Electrathon vehicle, the culmination of my engineering classes.
+      page: projects/electrathon-vehicle/index.md
+    - title: Started at Georgia Tech
+
+- year: 2016
+  events:
+    - title: Mexico
+      page: travel/mexico-city/index.md
+    - title: Chile
+      page: travel/santiago/index.md
+    - title: Ecuador
+      desc: Cuenca, Guayaquil and the Galapagos Islands.
+      page: travel/galapagos/index.md
+
+- year: 2017
+  events:
+    - title: Semester abroad in France
+      desc: Took classes in Metz, my home base for traveling around Europe.
+      page: travel/metz/index.md
+
+- year: 2018
+  events:
+    - title: NASA Johnson Space Center
+      desc: Interned at JSC, and led flight avionics on the interns' after-work model rocket.
+      page: projects/rocketry/index.md
+    - title: Harris
+
+- year: 2019
+  events:
+    - title: Graduated from Georgia Tech
+    - title: High altitude balloon
+      desc: Sent a payload to nearly 80,000 feet, and got it back.
+      page: projects/hab/index.md
+    - title: Traveled the world
+      desc: Cairo, Jerusalem and Dubai.
+      page: travel/cairo/index.md

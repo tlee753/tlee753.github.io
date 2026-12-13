@@ -22,6 +22,5 @@ Separate repos served under tlee753.com:
 
 ### Todo
 - resume page
-    - timeline of life (bucket list?)
 - musings of a 20 year old?
 - star wars m-bed program

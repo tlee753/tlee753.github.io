@@ -241,6 +241,53 @@ footer
   align-self: stretch
   height: auto
 
+// Travel map page (SVGs in templates/partials/). Visited places carry their own fill attribute;
+// everything else is grey.
+.place-map
+  display: block
+  width: 100%
+  height: auto
+
+  path
+    stroke: #fff
+    stroke-width: .5
+
+    &:not([fill])
+      fill: light-dark(#bbb, #444)
+
+    &:hover
+      fill: var(--brand)
+
+// Timeline page: a brand-coloured rail down the left with a dot at each year.
+.timeline
+  max-width: 48rem
+  margin-inline: auto
+
+.timeline-year
+  position: relative
+  padding: 0 0 2.5rem 2rem
+  border-left: 2px solid var(--bs-primary-border)
+
+  &:last-child
+    padding-bottom: 0
+
+  &::before
+    content: ""
+    position: absolute
+    top: .5rem
+    left: calc(-.5rem - 1px)
+    width: 1rem
+    height: 1rem
+    border-radius: 50%
+    background: var(--brand)
+
+  > h2
+    line-height: 2rem
+
+.timeline-photo
+  width: clamp(6rem, 25%, 10rem)
+  aspect-ratio: 4 / 3
+
 // ---------------------------------------------------------------- cards & gallery
 
 .photo-card,
