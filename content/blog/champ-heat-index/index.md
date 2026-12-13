@@ -112,7 +112,7 @@ chart('champ-history', async () => {
     grid: { left: 8, right: 8, top: 40, bottom: 48, containLabel: true },
     xAxis: { type: 'category', data: rows.map(r => r.Year) },
     yAxis: { type: 'value', name: 'Score' },
-    dataZoom: [{ type: 'inside' }, { type: 'slider', height: 20, bottom: 8 }],
+    dataZoom: [{ type: 'inside' }, { type: 'slider', height: 20, bottom: 8, showDataShadow: false, brushSelect: false }],
     series: groups.map(([city, color]) => ({
       name: city, type: 'bar', stack: 'year', color, barCategoryGap: '20%',
       data: rows.map(r => inGroup(r, city) ? r.Score : null),
